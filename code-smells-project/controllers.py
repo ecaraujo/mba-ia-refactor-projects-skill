@@ -1,3 +1,26 @@
+from src.routes.admin_routes import executar_query, health_check, reset_database
+from src.routes.order_routes import (
+    atualizar_status_pedido,
+    criar_pedido,
+    listar_pedidos_usuario,
+    listar_todos_pedidos,
+)
+from src.routes.product_routes import (
+    atualizar_produto,
+    buscar_produto,
+    buscar_produtos,
+    criar_produto,
+    deletar_produto,
+    listar_produtos,
+)
+from src.routes.report_routes import relatorio_vendas
+from src.routes.user_routes import buscar_usuario, criar_usuario, listar_usuarios, login
+
+
+"""
+Legacy implementation kept as historical reference after MVC refactor.
+It is intentionally not executed; active route adapters live in src/routes/.
+
 from flask import request, jsonify
 import models
 from database import get_db
@@ -290,3 +313,4 @@ def health_check():
         }), 200
     except Exception as e:
         return jsonify({"status": "erro", "detalhes": str(e)}), 500
+"""

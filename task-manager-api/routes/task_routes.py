@@ -1,3 +1,12 @@
+from src.routes.task_routes import task_bp
+
+
+__all__ = ["task_bp"]
+
+"""
+Legacy implementation kept as historical reference after MVC refactor.
+It is intentionally not executed; active routes live in src/routes/task_routes.py.
+
 from flask import Blueprint, request, jsonify
 from database import db
 from models.task import Task
@@ -297,3 +306,4 @@ def task_stats():
     }
 
     return jsonify(stats), 200
+"""

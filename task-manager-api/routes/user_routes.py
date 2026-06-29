@@ -1,3 +1,12 @@
+from src.routes.user_routes import user_bp
+
+
+__all__ = ["user_bp"]
+
+"""
+Legacy implementation kept as historical reference after MVC refactor.
+It is intentionally not executed; active routes live in src/routes/user_routes.py.
+
 from flask import Blueprint, request, jsonify
 from database import db
 from models.user import User
@@ -209,3 +218,4 @@ def login():
         'user': user.to_dict(),
         'token': 'fake-jwt-token-' + str(user.id)
     }), 200
+"""

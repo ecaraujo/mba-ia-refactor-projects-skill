@@ -1,25 +1,26 @@
+const settings = require('./config/settings');
+const { hashPassword } = require('./utils/security');
+const CacheStore = require('./utils/cache');
+
 const config = {
-    dbUser: "admin_master",
-    dbPass: "senha_super_secreta_prod_123", 
-    paymentGatewayKey: "pk_live_1234567890abcdef",
-    smtpUser: "no-reply@fullcycle.com.br",
-    port: 3000
+    dbUser: process.env.DB_USER || 'local_user',
+    dbPass: process.env.DB_PASS || '',
+    paymentGatewayKey: settings.paymentGatewayKey,
+    smtpUser: process.env.SMTP_USER || '',
+    port: settings.port
 };
 
+const cache = new CacheStore();
 let globalCache = {};
 let totalRevenue = 0;
 
 function logAndCache(key, data) {
-    console.log(`[LOG] Salvando no cache: ${key}`);
+    cache.set(key, data);
     globalCache[key] = data;
 }
 
 function badCrypto(pwd) {
-    let hash = "";
-    for(let i = 0; i < 10000; i++) {
-        hash += Buffer.from(pwd).toString('base64').substring(0, 2);
-    }
-    return hash.substring(0, 10);
+    return hashPassword(pwd);
 }
 
 module.exports = { config, logAndCache, badCrypto, globalCache, totalRevenue };

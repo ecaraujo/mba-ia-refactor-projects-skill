@@ -1,20 +1,22 @@
 import smtplib
-from datetime import datetime
+from src.config import settings
+from src.utils.time import utc_now
 
 class NotificationService:
     def __init__(self):
         self.notifications = []
-        self.email_host = 'smtp.gmail.com'
-        self.email_port = 587
-        self.email_user = 'taskmanager@gmail.com'
-        self.email_password = 'senha123'
+        self.email_host = settings.SMTP_HOST
+        self.email_port = settings.SMTP_PORT
+        self.email_user = settings.SMTP_USER
+        self.email_password = settings.SMTP_PASSWORD
 
     def send_email(self, to, subject, body):
         try:
 
             server = smtplib.SMTP(self.email_host, self.email_port)
             server.starttls()
-            server.login(self.email_user, self.email_password)
+            if self.email_user and self.email_password:
+                server.login(self.email_user, self.email_password)
             message = f"Subject: {subject}\n\n{body}"
             server.sendmail(self.email_user, to, message)
             server.quit()
@@ -32,7 +34,7 @@ class NotificationService:
             'type': 'task_assigned',
             'user_id': user.id,
             'task_id': task.id,
-            'timestamp': datetime.utcnow()
+            'timestamp': utc_now()
         })
 
     def notify_task_overdue(self, user, task):

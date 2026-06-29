@@ -1,3 +1,34 @@
+const createContainer = require('./container');
+const createCheckoutRoutes = require('./routes/checkoutRoutes');
+const createAdminRoutes = require('./routes/adminRoutes');
+const createUserRoutes = require('./routes/userRoutes');
+const createAdminAuth = require('./middlewares/adminAuth');
+const { adminToken } = require('./config/settings');
+
+class AppManager {
+    constructor() {
+        this.container = createContainer();
+        this.db = this.container.database;
+        this.adminAuth = createAdminAuth(adminToken);
+    }
+
+    initDb() {
+        return this.container.database.init();
+    }
+
+    setupRoutes(app) {
+        app.use(createCheckoutRoutes(this.container.checkoutController));
+        app.use(createAdminRoutes(this.container.reportController, this.adminAuth));
+        app.use(createUserRoutes(this.container.userController, this.adminAuth));
+    }
+}
+
+module.exports = AppManager;
+
+/*
+Legacy implementation kept as historical reference after MVC refactor.
+It is intentionally not executed; active composition lives in src/app.js.
+
 const sqlite3 = require('sqlite3').verbose();
 const { config, logAndCache, badCrypto, totalRevenue } = require('./utils');
 
@@ -139,3 +170,4 @@ class AppManager {
 }
 
 module.exports = AppManager;
+*/

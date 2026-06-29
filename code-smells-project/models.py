@@ -1,3 +1,24 @@
+from src.models.order_model import create as criar_pedido
+from src.models.order_model import find_all as get_todos_pedidos
+from src.models.order_model import find_by_user as get_pedidos_usuario
+from src.models.order_model import update_status as atualizar_status_pedido
+from src.models.product_model import create as criar_produto
+from src.models.product_model import delete as deletar_produto
+from src.models.product_model import find_all as get_todos_produtos
+from src.models.product_model import find_by_id as get_produto_por_id
+from src.models.product_model import search as buscar_produtos
+from src.models.product_model import update as atualizar_produto
+from src.models.report_model import sales_report as relatorio_vendas
+from src.models.user_model import create as criar_usuario
+from src.models.user_model import find_all as get_todos_usuarios
+from src.models.user_model import find_by_id as get_usuario_por_id
+from src.models.user_model import login as login_usuario
+
+
+"""
+Legacy implementation kept as historical reference after MVC refactor.
+It is intentionally not executed; active models live in src/models/.
+
 from database import get_db
 import sqlite3
 
@@ -312,3 +333,4 @@ def buscar_produtos(termo, categoria=None, preco_min=None, preco_max=None):
             "criado_em": row["criado_em"]
         })
     return result
+"""

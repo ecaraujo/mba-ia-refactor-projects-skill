@@ -1,3 +1,10 @@
+from src.database import close_db, get_db, init_db, register_database, reset_db
+
+
+'''
+Legacy implementation kept as historical reference after MVC refactor.
+It is intentionally not executed; active database lifecycle lives in src/database.py.
+
 import sqlite3
 import os
 
@@ -84,3 +91,4 @@ def get_db():
             db_connection.commit()
 
     return db_connection
+'''

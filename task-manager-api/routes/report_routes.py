@@ -1,3 +1,12 @@
+from src.routes.report_routes import report_bp
+
+
+__all__ = ["report_bp"]
+
+"""
+Legacy implementation kept as historical reference after MVC refactor.
+It is intentionally not executed; active routes live in src/routes/report_routes.py.
+
 from flask import Blueprint, request, jsonify
 from database import db
 from models.task import Task
@@ -221,3 +230,4 @@ def delete_category(cat_id):
     except:
         db.session.rollback()
         return jsonify({'error': 'Erro ao deletar'}), 500
+"""
